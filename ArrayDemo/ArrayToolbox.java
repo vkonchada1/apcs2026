@@ -57,4 +57,37 @@ public class ArrayToolbox
         
         return -1;
     }
+    
+    public static void selectionSort(int[] arr) {
+        for ( int i=0; i<arr.length-1; i++) {
+            int minIndex = i;
+            
+            //Find the index of the smallest element in the unsorted region
+            for (int j=i+1; j<arr.length;j++) {
+                if (arr[j] < arr[minIndex])
+                    minIndex = j;
+            }
+            
+            //Swap the found minimum into position i
+            int temp = arr[i];
+            arr[i] = arr[minIndex];
+            arr[minIndex] = temp;
+        }
+    }
+    
+    //Best case: Linear time o(n)
+    //Worst case: Quadratic time o(n^2)
+    public static void insertionSort(int[] arr) {
+        for (int i=0; i<arr.length; i++) {
+            int key = arr[i]; //element to insert in to the sorted portion
+            int j = i-1;
+            
+            //Shft elements greater than key to the right
+            while (j>=0 && arr[j] > key) {
+                arr[j+1] = arr[j];
+                j--;
+            }
+            arr[j+1] = key;
+        }
+    }
 }

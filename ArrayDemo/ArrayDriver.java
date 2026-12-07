@@ -16,6 +16,8 @@ public class ArrayDriver
         int[] emptySlots = new int[5];
         
         ArrayToolbox.curveScores(scores, 10);
+        //ArrayToolbox.selectionSort(scores);
+        ArrayToolbox.insertionSort(scores);
         ArrayToolbox.printArray(scores);
         System.out.println();
         ArrayToolbox.printArray(emptySlots);
